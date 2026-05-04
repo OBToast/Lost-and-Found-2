@@ -1,5 +1,8 @@
 package com.example.lostandfound;
 
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.location.LocationManager;
 import android.net.Uri;
 import android.os.Bundle;
 
@@ -38,6 +41,10 @@ public class CreateAdvertFragment extends Fragment {
         }
     });
 
+    float latitude = 0f;
+    float longitude = 0f;
+
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -46,6 +53,8 @@ public class CreateAdvertFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+        SharedPreferences sharedPreferences = requireContext().getSharedPreferences("session", Context.MODE_PRIVATE);
+
         //Inflate the view
         View view = inflater.inflate(R.layout.fragment_create_advert, container, false);
 
@@ -72,10 +81,18 @@ public class CreateAdvertFragment extends Fragment {
         EditText nameEditText = view.findViewById(R.id.nameEditText);
         EditText phoneEditText = view.findViewById(R.id.phoneEditText);
         EditText descriptionEditText = view.findViewById(R.id.descriptionEditText);
-        EditText locationEditText = view.findViewById(R.id.locationEditText);
+        TextView locationEditText = view.findViewById(R.id.locationEditText);
         RadioButton lostButton = view.findViewById(R.id.lostButton);
         RadioButton foundButton = view.findViewById(R.id.foundButton);
         TextView dateText = view.findViewById(R.id.dateEditText);
+        Button locationButton = view.findViewById(R.id.locationButton);
+
+        //location button stuff
+        locationButton.setOnClickListener(v -> {
+            latitude = sharedPreferences.getFloat("latitude", 0f);
+            longitude = sharedPreferences.getFloat("longitude", 0f);
+            locationEditText.setText(String.valueOf(latitude) + ", " + String.valueOf(longitude));
+        });
 
         //Set the date to now with this format
         dateText.setText(new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(new Date()));
@@ -88,7 +105,7 @@ public class CreateAdvertFragment extends Fragment {
             String phone = phoneEditText.getText().toString();
             String description = descriptionEditText.getText().toString();
             String date = dateText.getText().toString();
-            String location = locationEditText.getText().toString();
+            //String location = locationEditText.getText().toString();
 
             //Check validation
             if (!lostButton.isChecked() && !foundButton.isChecked())
@@ -112,7 +129,7 @@ public class CreateAdvertFragment extends Fragment {
                 Toast.makeText(getContext(), "Please enter a valid date", Toast.LENGTH_SHORT).show();
                 return;
             }
-            if (location.length() < 3) {
+            if (latitude == 0f || longitude == 0f) {
                 Toast.makeText(getContext(), "Please enter a valid location", Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -122,7 +139,7 @@ public class CreateAdvertFragment extends Fragment {
                 type = "Lost";
             //I decided to make descriptions optional, some people might not know anything about an item
             //Insert the new item into the db
-            db.itemDao().insertItem(new Item(type, name, phone, description, date, location, imagePath));
+            db.itemDao().insertItem(new Item(type, name, phone, description, date, latitude, longitude, imagePath));
             Toast.makeText(getContext(), "Post saved", Toast.LENGTH_SHORT).show();
 
             //Transitiion to the view items fragment

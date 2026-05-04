@@ -1,5 +1,7 @@
 package com.example.lostandfound;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
@@ -8,6 +10,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.EditText;
 
 
 public class HomeFragment extends Fragment {
@@ -17,7 +20,6 @@ public class HomeFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
     }
 
     @Override
@@ -40,6 +42,19 @@ public class HomeFragment extends Fragment {
             getParentFragmentManager()
                     .beginTransaction()
                     .replace(R.id.fragmentContainerView, new ViewItemsFragment())
+                    .commit();
+        });
+
+        //Save the radius and move to the maps fragment
+        SharedPreferences sharedPreferences = getContext().getSharedPreferences("session", Context.MODE_PRIVATE);
+        //sharedPreferences.getInt("Radius"
+        EditText SearchRadiusEditText = view.findViewById(R.id.searchRadiusEditText);
+        Button MapButton = view.findViewById(R.id.backButton);
+        MapButton.setOnClickListener(v -> {
+            sharedPreferences.edit().putInt("Radius", Integer.parseInt(SearchRadiusEditText.getText().toString())).apply();
+            getParentFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.fragmentContainerView, new MapsFragment())
                     .commit();
         });
 

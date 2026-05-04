@@ -52,7 +52,7 @@ public class ItemDetailFragment extends Fragment {
         phoneTextView.setText(item.phone);
         descriptionTextView.setText(item.description);
         dateTextView.setText(item.date);
-        locationTextView.setText(item.location);
+        locationTextView.setText(item.latitude.toString() + ", " + item.longitude.toString());
         imageView.setImageURI(Uri.parse(item.imageUri));
 
         //Set the on click listener of the remove button to delete the item

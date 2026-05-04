@@ -12,16 +12,20 @@ public class Item {
     String phone;
     String description;
     String date;
-    String location;
+    //String location;
+    Float latitude;
+    Float longitude;
     String imageUri;
     public Item(String type, String name, String phone,
-                String description, String date, String location, String imageUri) {
+                String description, String date, Float latitude, Float longitude, String imageUri) {
         this.type = type;
         this.name = name;
         this.phone = phone;
         this.description = description;
         this.date = date;
-        this.location = location;
+        //this.location = location;
+        this.latitude = latitude;
+        this.longitude = longitude;
         this.imageUri = imageUri;
     }
     public String GetName()

@@ -88,11 +88,11 @@ public class ViewItemsFragment extends Fragment {
         List<Item> filteredList = new ArrayList<>();
 
         //Check each item in items to see if the text is in their name, description, location, or lost/found
+        //UPDATE can no longer search by location, because nobody is going to be able to search by exact lat/long and they can just use the map instead
         for (Item item : items) {
             if (item.GetName().toLowerCase().contains(text.toLowerCase())
                     || item.GetLostOrFound().toLowerCase().contains(text.toLowerCase())
-                    || item.description.toLowerCase().contains(text.toLowerCase())
-                    || item.location.toLowerCase().contains(text.toLowerCase())) {
+                    || item.description.toLowerCase().contains(text.toLowerCase())) {
                 filteredList.add(item);
             }
         }
