@@ -50,8 +50,9 @@ public class MapsFragment extends Fragment {
                     sharedPreferences.getFloat("latitude", 0f),
                     sharedPreferences.getFloat("longitude", 0f)
             );
-            //Google aready adds the current location so I really didnt need to do this
-            //googleMap.addMarker(new MarkerOptions().position(userPosition).title("Current location").icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_BLUE)));
+
+            //Add the users maker
+            googleMap.addMarker(new MarkerOptions().position(userPosition).title("Current location").icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_BLUE)));
 
             //Get the database and all items
             AppDatabase db = Room.databaseBuilder(getContext(), AppDatabase.class, "item-database").allowMainThreadQueries().build();
